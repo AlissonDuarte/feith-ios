@@ -1,0 +1,28 @@
+name: Recuperar MATCH_PASSWORD (temporario)
+on:
+  workflow_dispatch:
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Imprimir a senha criptografada
+        env:
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+        run: |
+          test -n "$MATCH_PASSWORD" || { echo "Secret vazio"; exit 1; }
+          cat > pub.pem <<'CHAVE'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6VEtocdmlIqk+rw/S9qj
+          UT9+GcTGCFqCr8NQxmENkGs3irYvPx5T92EWEmAmvyibtpAzjiyq1PTvI7ssYzt/
+          nu4bCeS5Y76aTYkdCG9s3vTnb4h+BYw3GxBoE5IZHwPRQrz+I3KROtjAdXWXA2Bw
+          4S/fQ0VGxFhit436idDPTqYf9Wt10QjYBqLZbrchumhjozXXlU9otRiEwgwpfDJM
+          oPIEsIMyGGGes8/4rPiCM4oozSdlrBJcq3rC0Goq+0qC5HvoUfXBCUzUc2bobCox
+          ZkRP2A+uiNL257kGpuD/rtany/fXUxTzzBtz/Mh15q+PAAPqndOoZ1Py0ZDxV4gd
+          QiQ8SEQqrPJPwDL+GNQ3nsjgiLCxt85BKTtfwcZ3c9l57B08u3Ee5uvOqvxDIS3M
+          uHmRAi0LZ1QTU3u+xGEZYrQiQLfVM4Qfr+9MPrGHXrcNCOUQeasxt8l3fJV14Z5m
+          IlOGYC/fReQzjHzw57A9q1ZVFd0DkLd60FOP6vtoH3dnAgMBAAE=
+          -----END PUBLIC KEY-----
+          CHAVE
+          printf %s "$MATCH_PASSWORD" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep | base64 -w0
+          echo
