@@ -13,15 +13,15 @@ jobs:
           test -n "$MATCH_PASSWORD" || { echo "Secret vazio"; exit 1; }
           cat > pub.pem <<'CHAVE'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAptuSHNl2nBId74uD3/V+
-          Wjm9nDuaKTFtUvTr4uN1RZQN65KESNgHKb1+azJq1EIPbwgzRmS1cEI/dNJ3hU8b
-          1qLxqzdFtinxemIPdfByZRa0UQQHiiTH/d7zV8mPsmbCjcE+0nZ5qFXmquRAJM70
-          52HqBSspKw2Mz7Yyj4Qjdg+2rUhdONJ6FV7CSgar0VTQkzEynaGSTyNftPTSzxEx
-          6dU5TxsKlVndLaB4Ztlyird+YgJlChKzVKqrNZXbNIkVSExRSV8dlU2twtLP8aXP
-          p0pGdCI26XLss6oXQ+zVuYlWGDb1lHukvHlFYtKmjAREEIyIk60snfl3GPsqifZ5
-          EwUUUBsJQwXOy2p77XmtYXEIRlAVtf/J9C8Mj9lIdC+CWeGTk0HxS47flmxtmD3T
-          k0ZNwG/cVSIpo2ft2Uth5VQQ1P6Kz3raPneLFBX02fCclLrjjxb8YgEig9YNXYg/
-          xhtRSgsl3NrvLCG09shSex0StStNCdbhaUieCmY+DaefAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApsb6xPoRbAGLPH8dSU6m
+          J4NHpfbLYo4QjWidv4avVXfd0ivvKN4TOlZbx1G/2Qr48mZ6X7gNieK+Wgiyaqgi
+          x3G/xPlZD3KW8jPT3o9Yn/zBiP+KofaTmLiQJOaoZr0fwG5N1XgcKC+1MRG/FfIh
+          Z7NhfGckm5KpcY1uKtvWEbd8VVsdSWyV869+yyYkY4SO2kHsnByA0s5h9V27Qx7F
+          8J+OVY4jYBiBELrzUVN0BIAZGXPRvXQRoK0qGWTyPE45cPXH+u+TP+YqdDqvuxcg
+          AsNZBmTPJY3XfVg/4Xn8OJ9b0yvTqSevwjwPS8tw6c9rPwsevz/d8CzZubBTQgUL
+          nUmNmhSKRtsSQMX3jX56TVIU2Z+6Q2O2qIcsAmCfLyAa7LXQa/UrpzgP6ZMZIcmf
+          GZ4KTs0tohzVKS6SweqkGvwTHadB7SONCxM04puhYrdPTnM1E6S1nzYzkWzM3eZb
+          yeUgcgOvDObBGjwm4EyoE81xfeo5kNg6Y19ygOryOblfAgMBAAE=
           -----END PUBLIC KEY-----
           CHAVE
           printf %s "$MATCH_PASSWORD" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep | base64 -w0
